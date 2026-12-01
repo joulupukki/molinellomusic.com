@@ -1,0 +1,369 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const orderUrl = '/pedals/gamma-preq/order';
+
+const specs = [
+  { value: '<0.01%', label: 'THD+N, EQ engaged', note: '0.004% in bypass' },
+  { value: '+21.6 dBu', label: 'Max output before clipping', note: '±15V internal rails' },
+  { value: '−89.6 dBu', label: 'Output noise floor', note: 'at unity gain' },
+  { value: '3.3 MΩ', label: 'JFET input', note: 'passive or active pickups' },
+];
+
+const problems = [
+  {
+    pain: 'The low end starts howling the moment you turn up.',
+    fix: 'Sweep the notch until the feedback disappears, or flip to high-pass and cut the rumble.',
+  },
+  {
+    pain: 'Your pickup sounds boomy, quacky, or brittle.',
+    fix: 'Find the exact frequency that bothers you with the parametric mid, then cut or boost it.',
+  },
+  {
+    pain: 'Your solos get lost in the mix.',
+    fix: 'Set the lift you want on the Boost knob, then stomp on it when it’s your turn.',
+  },
+];
+
+const controls = [
+  {
+    name: 'HPF / Notch',
+    use: 'Your first line of defense against feedback. In HPF mode, it removes stage rumble and handling noise below the frequency you set. In Notch mode, it carves a narrow cut right where the feedback is happening.',
+    spec: '60–350 Hz sweep · 12 dB/octave high-pass · toggle selects HPF or Notch',
+  },
+  {
+    name: 'Parametric Mid',
+    use: 'The control that makes a piezo sound like a guitar. Find the honk, the boom, or the missing body, and set how wide or narrow the adjustment should be.',
+    spec: '±12 dB · two ranges: 95–855 Hz and 435 Hz–3.5 kHz · Q from wide to sharp (0.5–5 / 2–20)',
+  },
+  {
+    name: 'Low',
+    use: 'Add warmth for a small room, or tighten the bottom end when the PA is already full.',
+    spec: '±12 dB shelf at 100 Hz',
+  },
+  {
+    name: 'High',
+    use: 'Add sparkle and string detail, or tame the brittle top end that piezo pickups are known for.',
+    spec: '±12 dB shelf at 4 kHz',
+  },
+  {
+    name: 'Gain',
+    use: 'Match the level of any pickup, from a quiet passive one to a hot active system, and still leave plenty of headroom for the EQ.',
+    spec: 'Up to +25 dB, down to fully off',
+  },
+  {
+    name: 'Boost',
+    use: 'A footswitched level lift for solos. The knob sets how much lift you get.',
+    spec: 'Dedicated footswitch with its own level knob',
+  },
+];
+
+const plots = [
+  { src: '/images/pedals/gamma-plots/notch.png', title: 'Notch', caption: 'The notch at two Q settings. At its sharpest it cuts a band only a few hertz wide, so it removes the feedback and leaves the rest of your tone alone.' },
+  { src: '/images/pedals/gamma-plots/hpf.png', title: 'High-pass filter', caption: 'The high-pass at both ends of its sweep. The slope is a clean 12 dB per octave.' },
+  { src: '/images/pedals/gamma-plots/mid-low-range.png', title: 'Mid, low range', caption: 'The low mid range at its widest and narrowest settings. Wide settings shape body; narrow ones pick out a single resonance.' },
+  { src: '/images/pedals/gamma-plots/mid-high-range.png', title: 'Mid, high range', caption: 'The high mid range, where pickup quack and harshness live.' },
+  { src: '/images/pedals/gamma-plots/low.png', title: 'Low shelf', caption: 'The full sweep of the Low control at 100 Hz.' },
+  { src: '/images/pedals/gamma-plots/high-shelf.png', title: 'High shelf', caption: 'The full sweep of the High control at 4 kHz.' },
+  { src: '/images/pedals/gamma-plots/gain-volume.png', title: 'Gain', caption: 'Gain stays flat across the audio band at every setting.' },
+  { src: '/images/pedals/gamma-plots/max-output-scope.png', title: 'Maximum output', caption: 'An oscilloscope capture of a 26.5 Vpp sine wave, which is +21.6 dBu, just before the output clips.' },
+];
+
+const distortion = [
+  { state: 'Bypass (buffered)', thdn: '0.0040%', thd: '0.0029%' },
+  { state: 'EQ engaged, unity gain', thdn: '0.0097%', thd: '0.0076%' },
+];
+
+const docs = [
+  { label: 'Schematics', href: 'https://docs.google.com/document/d/1R-mg8zKRY56wWLzh5J6pjcanr3mZywdFYPrlKu77uM4/edit?usp=sharing' },
+  { label: 'Build notes & assembly steps', href: 'https://docs.google.com/document/d/1bflPHyCgo-yc2phnAm6ZhRAkko28YN4nTb_pg0rxkQM/edit?usp=sharing' },
+  { label: 'Circuit notes & performance plots', href: 'https://docs.google.com/document/d/120yCgvy48Y_ZRaOrTaf3OyHzmIOkdRPylhfyLCV6xtw/edit?tab=t.0' },
+  { label: 'BOM & cost estimate', href: 'https://docs.google.com/spreadsheets/d/10XZUnoFiJfJFFmuHVIBVKQknY2kPwP4MDt2C2y5dbGs/edit?usp=drivesdk' },
+  { label: 'Tayda drill template', href: 'https://drill.taydakits.com/box-designs/new?public_key=a2M0amFFNkFqWEhDTTY2elQ0RmE5UT09Cg==' },
+  { label: 'Tayda UV print template', href: '/gamma-downloads/GammaPreamp-Apr2026.pdf', download: true },
+  { label: 'Prefilled Tayda cart', href: 'https://www.taydaelectronics.com/savecartpro/index/savenewquote/qid/90254553172' },
+  { label: 'Knobs (StompBoxParts)', href: 'https://stompboxparts.com/knobs/solid-aluminum-skinny-knob/' },
+];
+
+const faqs = [
+  {
+    q: 'Will it work with my pickup?',
+    a: 'Active pickups, yes. Passive pickups, almost certainly. The 3.3 MΩ input keeps the full low end of nearly every passive acoustic pickup while picking up less hum than a 10 MΩ input. If you have something unusual, email Ryan before you order.',
+  },
+  {
+    q: 'Can I use it on bass?',
+    a: 'No. It’s voiced for acoustic guitar and other acoustic instruments, such as mandolin, banjo, and resonator guitar, but not bass.',
+  },
+  {
+    q: 'What power supply do I need?',
+    a: 'A standard 9V DC pedal supply. The pedal generates its own ±15V rails internally, which is where the headroom comes from.',
+  },
+  {
+    q: 'What does bypass do?',
+    a: 'The Bypass footswitch switches between buffered bypass and the full preamp. An internal option turns it into a mute switch instead, which is handy for tuning silently. There is no true-bypass mode.',
+  },
+  {
+    q: 'Does it pair well with an acoustic IR?',
+    a: 'Yes. Ryan runs his piezo through an IR. Shape and clean up the pickup with the PreQ first, then let the IR do the rest.',
+  },
+  {
+    q: 'How does ordering work?',
+    a: 'Send the order form with your choice and your PayPal or Venmo address. Ryan replies with an invoice, and the kit ships once it’s paid.',
+  },
+];
+---
+
+<BaseLayout
+  title="Gamma PreQ - Build Your Own Acoustic Preamp, EQ & Boost"
+  description="A measured, fully documented acoustic guitar preamp, EQ and boost that you build yourself. Under 0.01% THD+N, +21.6 dBu of output, and a sweepable notch for feedback."
+  ogImage="/images/pedals/gamma-preq-v1.3.jpg"
+  noindex={true}
+>
+
+  <!-- HERO -->
+  <section class="bg-brand-dark text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-20 md:grid md:grid-cols-2 md:gap-14 md:items-center">
+      <div class="mb-10 md:mb-0">
+        <p class="font-heading font-bold text-brand-orange uppercase tracking-widest text-sm mb-4">Gamma PreQ · v1.3 kit</p>
+        <h1 class="font-heading font-extrabold text-4xl md:text-5xl leading-tight mb-6">
+          The acoustic preamp you build yourself, with every number published.
+        </h1>
+        <p class="text-gray-300 text-lg leading-relaxed mb-8">
+          Preamp, EQ, and boost in one pedal, with a sweepable notch for feedback and a true parametric mid. It measures under 0.01% THD+N with the EQ engaged.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 mb-4">
+          <a href={orderUrl} class="text-center bg-brand-orange text-white font-heading font-bold px-7 py-3 rounded-lg hover:bg-orange-600 transition-colors">
+            Order the parts kit · $100
+          </a>
+          <a href="#choose" class="text-center border border-gray-500 text-white font-heading font-bold px-7 py-3 rounded-lg hover:border-white transition-colors">
+            Or start with PCBs · $25
+          </a>
+        </div>
+        <p class="text-gray-400 text-sm">Designed by Ryan Schultz. Questions about the build? He answers them by email.</p>
+      </div>
+      <div>
+        <img
+          src="/images/pedals/gamma-preq-v1.3.jpg"
+          alt="Gamma PreQ v1.3 pedal: seven knobs, HPF/Notch and mid-range toggles, and Boost and Bypass footswitches"
+          width="2160" height="2995"
+          class="w-full max-w-md mx-auto rounded-xl shadow-2xl"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEC STRIP -->
+  <section class="bg-brand-charcoal text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-6">
+      {specs.map((s) => (
+        <div>
+          <div class="font-heading font-extrabold text-2xl md:text-3xl text-brand-orange" set:html={s.value.replace('<', '&lt;')} />
+          <div class="font-heading font-bold text-sm mt-1">{s.label}</div>
+          <div class="text-gray-400 text-xs mt-0.5">{s.note}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- SOUND FAMILIAR -->
+  <section class="py-16 md:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <h2 class="font-heading font-bold text-3xl md:text-4xl mb-3">Sound familiar?</h2>
+      <p class="text-gray-600 text-lg mb-10 max-w-2xl">Acoustic pickups are honest about all the wrong things. Here’s what the PreQ does about it.</p>
+      <div class="grid md:grid-cols-3 gap-6">
+        {problems.map((p) => (
+          <div class="border-l-4 border-brand-orange pl-5">
+            <p class="font-heading font-bold text-lg mb-2">{p.pain}</p>
+            <p class="text-gray-600 leading-relaxed">{p.fix}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTROLS -->
+  <section class="py-16 md:py-24 bg-brand-warm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <h2 class="font-heading font-bold text-3xl md:text-4xl mb-3">Every knob earns its place</h2>
+      <p class="text-gray-600 text-lg mb-10 max-w-2xl">Seven knobs, two toggles, two footswitches, and nothing you won’t use.</p>
+      <div class="grid sm:grid-cols-2 gap-5">
+        {controls.map((c) => (
+          <div class="bg-white rounded-xl shadow p-6">
+            <h3 class="font-heading font-bold text-xl mb-2">{c.name}</h3>
+            <p class="text-gray-700 leading-relaxed mb-4">{c.use}</p>
+            <p class="text-sm text-gray-500 font-heading">{c.spec}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- MEASURED -->
+  <section class="py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <h2 class="font-heading font-bold text-3xl md:text-4xl mb-3">Don’t take our word for it. Here are the measurements.</h2>
+      <p class="text-gray-600 text-lg mb-10 max-w-3xl">
+        Every curve below came off Ryan’s bench, measured with REW, a Siglent oscilloscope, and a signal generator. Nothing here is a simulation or a datasheet estimate.
+      </p>
+
+      <div class="bg-brand-dark text-white rounded-xl p-6 md:p-8 mb-12 md:flex md:gap-10 md:items-center">
+        <div class="md:w-2/5 mb-6 md:mb-0">
+          <h3 class="font-heading font-bold text-2xl mb-2">Distortion &amp; noise, v1.3</h3>
+          <p class="text-gray-400 leading-relaxed text-sm">
+            Measured through a MOTU M4 loopback at a −12 dBFS drive level. The remaining distortion is mostly low-order 2nd harmonic: no clipping, no broadband hash.
+          </p>
+        </div>
+        <div class="md:w-3/5 overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="text-gray-400 border-b border-gray-700">
+                <th class="py-2 pr-4 font-heading font-bold">Mode</th>
+                <th class="py-2 pr-4 font-heading font-bold">THD+N</th>
+                <th class="py-2 font-heading font-bold">THD</th>
+              </tr>
+            </thead>
+            <tbody>
+              {distortion.map((d) => (
+                <tr class="border-b border-gray-800">
+                  <td class="py-2 pr-4">{d.state}</td>
+                  <td class="py-2 pr-4 text-brand-orange font-bold">{d.thdn}</td>
+                  <td class="py-2">{d.thd}</td>
+                </tr>
+              ))}
+              <tr>
+                <td class="py-2 pr-4">Noise floor (unity / max gain)</td>
+                <td class="py-2 pr-4 text-brand-orange font-bold" colspan="2">−89.6 dBu / −67.2 dBu</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-8">
+        {plots.map((p) => (
+          <figure>
+            <a href={p.src} target="_blank" rel="noopener">
+              <img src={p.src} alt={`${p.title} measurement plot`} loading="lazy" class="w-full rounded-lg border border-gray-200 hover:border-brand-orange transition-colors" />
+            </a>
+            <figcaption class="mt-3">
+              <span class="font-heading font-bold">{p.title}.</span>
+              <span class="text-gray-600"> {p.caption}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="text-gray-500 text-sm mt-8">The EQ and output plots were measured on the earlier through-hole prototype. Click any plot to see it full size.</p>
+    </div>
+  </section>
+
+  <!-- THE BUILD -->
+  <section class="py-16 md:py-24 bg-brand-warm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <h2 class="font-heading font-bold text-3xl md:text-4xl mb-3">An evening build, not a weekend project</h2>
+      <p class="text-gray-600 text-lg mb-10 max-w-3xl">
+        Version 1.3 was redesigned so you can enjoy putting it together. It uses two stacked boards that connect with headers, so there are no hookup wires to route. It fits a 125B enclosure and is designed to go together in about an hour.
+      </p>
+      <div class="md:grid md:grid-cols-2 md:gap-10">
+        <div class="mb-10 md:mb-0">
+          <h3 class="font-heading font-bold text-xl mb-4">You’ll want</h3>
+          <ul class="space-y-3 text-gray-700">
+            <li class="flex gap-3"><span class="text-brand-orange font-bold">✓</span>Some soldering experience. A pedal build or two is plenty.</li>
+            <li class="flex gap-3"><span class="text-brand-orange font-bold">✓</span>A 125B enclosure and knobs. These aren’t in the kit. Tayda will drill and UV-print the enclosure from the templates below.</li>
+            <li class="flex gap-3"><span class="text-brand-orange font-bold">✓</span>A 9V DC pedal power supply.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-heading font-bold text-xl mb-4">You get, for free</h3>
+          <ul class="grid grid-cols-1 gap-2">
+            {docs.map((d) => (
+              <li>
+                <a
+                  href={d.href}
+                  {...(d.download ? { download: '' } : { target: '_blank', rel: 'noopener noreferrer' })}
+                  class="text-brand-orange font-heading font-bold hover:underline"
+                >{d.label} →</a>
+              </li>
+            ))}
+          </ul>
+          <p class="text-gray-500 text-sm mt-4">Everything is open. Read the schematic and BOM before you spend a cent.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHOOSE -->
+  <section id="choose" class="py-16 md:py-24 scroll-mt-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <h2 class="font-heading font-bold text-3xl md:text-4xl mb-3 text-center">Choose how you build</h2>
+      <p class="text-gray-600 text-lg mb-10 text-center">No hidden costs. These prices include shipping.</p>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="relative bg-white rounded-xl shadow-lg p-8 border-2 border-brand-orange">
+          <span class="absolute -top-3 left-8 bg-brand-orange text-white text-xs font-heading font-bold uppercase tracking-wider px-3 py-1 rounded">Most builders</span>
+          <h3 class="font-heading font-bold text-2xl mb-1">Parts kit</h3>
+          <p class="mb-5"><span class="font-heading font-extrabold text-4xl">$110</span> <span class="text-gray-500 text-sm">($100 + $10 shipping)</span></p>
+          <ul class="space-y-2 text-gray-700 mb-8">
+            <li>✓ Both PCBs</li>
+            <li>✓ Every electronic part you need</li>
+            <li>✓ Email help from the designer</li>
+            <li class="text-gray-500">✗ Enclosure and knobs</li>
+          </ul>
+          <a href={orderUrl} class="block text-center bg-brand-orange text-white font-heading font-bold px-6 py-3 rounded-lg hover:bg-orange-600 transition-colors">Order the parts kit</a>
+        </div>
+        <div class="bg-white rounded-xl shadow-lg p-8">
+          <h3 class="font-heading font-bold text-2xl mb-1">PCB set</h3>
+          <p class="mb-5"><span class="font-heading font-extrabold text-4xl">$33</span> <span class="text-gray-500 text-sm">($25 + $8 shipping)</span></p>
+          <ul class="space-y-2 text-gray-700 mb-8">
+            <li>✓ Both PCBs</li>
+            <li>✓ Full BOM and prefilled Tayda cart</li>
+            <li>✓ Email help from the designer</li>
+            <li class="text-gray-500">✗ Parts, enclosure, and knobs</li>
+          </ul>
+          <a href={orderUrl} class="block text-center border-2 border-brand-dark text-brand-dark font-heading font-bold px-6 py-3 rounded-lg hover:bg-brand-dark hover:text-white transition-colors">Order the PCB set</a>
+        </div>
+      </div>
+      <p class="text-gray-500 text-sm text-center mt-6">Payment by PayPal or Venmo. Ryan invoices you after you send the order form.</p>
+    </div>
+  </section>
+
+  <!-- MAKER NOTE -->
+  <section class="py-16 md:py-24 bg-brand-dark text-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <p class="font-heading font-bold text-brand-orange uppercase tracking-widest text-sm mb-6">Why it exists</p>
+      <blockquote class="text-2xl md:text-3xl leading-snug mb-6">
+        “High-end acoustic preamps are amazing, but wow, not worth that price. That’s why I started this whole thing. I wanted the tone-shaping I actually use, especially a sweepable notch for when the low end starts feeding back, in a pedal you can build yourself and measure for yourself.”
+      </blockquote>
+      <p class="text-gray-400">Ryan Schultz, designer</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16 md:py-24">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <h2 class="font-heading font-bold text-3xl md:text-4xl mb-8">Before you order</h2>
+      <div class="divide-y divide-gray-200 border-y border-gray-200">
+        {faqs.map((f) => (
+          <details class="group py-5">
+            <summary class="flex justify-between items-center cursor-pointer list-none font-heading font-bold text-lg">
+              {f.q}
+              <span class="text-brand-orange text-2xl leading-none transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="text-gray-600 leading-relaxed mt-3">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING CTA -->
+  <section class="py-16 md:py-20 bg-brand-warm">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+      <h2 class="font-heading font-bold text-3xl md:text-4xl mb-4">Your tone, built by you.</h2>
+      <p class="text-gray-600 text-lg mb-8">$110 delivered for the parts kit, an evening at the bench, and a preamp you understand down to the last resistor.</p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <a href={orderUrl} class="bg-brand-orange text-white font-heading font-bold px-8 py-3 rounded-lg hover:bg-orange-600 transition-colors text-lg">Order your Gamma PreQ</a>
+        <a href={orderUrl} class="border-2 border-brand-dark text-brand-dark font-heading font-bold px-8 py-3 rounded-lg hover:bg-brand-dark hover:text-white transition-colors text-lg">Ask Ryan a question</a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
