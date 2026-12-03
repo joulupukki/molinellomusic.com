@@ -1,0 +1,80 @@
+---
+// "Notify me" email signup that posts to a Kit (ConvertKit) form. It uses Kit's
+// public form endpoint, so no API key is involved. With JavaScript it submits
+// in place and shows a confirmation; without it (or if that request fails) it
+// falls back to a normal form post, which lands on Kit's own confirmation page.
+interface Props {
+  /** Kit form ID (the number in the form's URL in Kit). */
+  formId: string;
+  /** Unique per page, so the label points at the right input. */
+  id: string;
+  label?: string;
+  successMessage?: string;
+}
+
+const {
+  formId,
+  id,
+  label = 'Get notified when the next batch is ready',
+  successMessage = 'You’re on the list. If an email asks you to confirm, click the link so you don’t miss yours.',
+} = Astro.props;
+---
+
+<form
+  action={`https://app.kit.com/forms/${formId}/subscriptions`}
+  method="post"
+  data-waitlist-form
+  data-success={successMessage}
+>
+  <label for={id} class="block font-heading font-semibold text-sm text-brand-dark mb-2">{label}</label>
+  <div class="flex flex-col sm:flex-row gap-2">
+    <input
+      id={id}
+      type="email"
+      name="email_address"
+      required
+      autocomplete="email"
+      inputmode="email"
+      placeholder="you@example.com"
+      class="flex-1 min-w-0 rounded-lg border border-gray-300 bg-white px-4 py-3 text-base text-brand-dark placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange"
+    />
+    <button
+      type="submit"
+      class="shrink-0 bg-brand-dark text-white font-heading font-bold px-5 py-3 rounded-lg hover:bg-black transition-colors disabled:opacity-60 cursor-pointer"
+    >
+      Notify me
+    </button>
+  </div>
+  <p data-waitlist-status role="status" aria-live="polite" class="text-sm text-gray-600 mt-2 empty:hidden"></p>
+</form>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-waitlist-form]')) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const status = form.querySelector<HTMLElement>('[data-waitlist-status]');
+      if (button) button.disabled = true;
+      if (status) status.textContent = 'Signing you up…';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || data.status === 'failed') throw new Error(`Kit returned ${response.status}`);
+
+        const done = document.createElement('p');
+        done.setAttribute('role', 'status');
+        done.className = 'rounded-lg bg-white border border-brand-orange/40 px-4 py-3 text-sm text-brand-dark font-heading font-semibold';
+        done.textContent = form.dataset.success ?? 'You’re on the list.';
+        form.replaceWith(done);
+      } catch {
+        // Let Kit handle it on its own page (validation errors, outages).
+        form.submit();
+      }
+    });
+  }
+</script>

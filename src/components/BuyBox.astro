@@ -1,0 +1,72 @@
+---
+// Price, stock line, and Buy now / Sold out + waitlist for one product.
+// Everything it shows comes from the product's entry in src/data/availability.ts.
+import WaitlistForm from './WaitlistForm.astro';
+import { isInStock, type ProductAvailability } from '../data/availability';
+
+interface Props {
+  product: ProductAvailability;
+  /** Unique per page; used for the signup form's input id. */
+  id: string;
+  showPrice?: boolean;
+  showBatchNote?: boolean;
+}
+
+const { product, id, showPrice = true, showBatchNote = true } = Astro.props;
+const inStock = isInStock(product);
+---
+
+<div data-availability={inStock ? 'in_stock' : 'sold_out'}>
+  {showPrice && (
+    <>
+      <div class="flex items-baseline gap-3 mb-1">
+        <p class="font-heading font-extrabold text-4xl text-brand-dark">${product.price}</p>
+        <p class="text-sm text-gray-500">with free shipping</p>
+      </div>
+      {product.price_note && <p class="text-xs text-gray-500 italic mb-3">{product.price_note}</p>}
+    </>
+  )}
+
+  {inStock ? (
+    <>
+      <p class="text-sm text-brand-orange font-heading font-semibold mb-4">
+        {product.quantity_available ? `In stock: ${product.quantity_available}` : 'In stock and ready to ship'}
+      </p>
+      <a
+        href={product.payment_link}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="block bg-brand-orange text-white font-heading font-bold px-6 py-3 rounded-lg hover:bg-orange-600 transition-colors text-center"
+      >
+        Buy now
+      </a>
+      <slot name="after-button" />
+      <p class="text-xs text-gray-500 mt-3 text-center">Secure checkout via Stripe &middot; all major cards accepted</p>
+    </>
+  ) : (
+    <>
+      <button
+        type="button"
+        disabled
+        class="block w-full bg-gray-300 text-gray-600 font-heading font-bold px-6 py-3 rounded-lg text-center cursor-not-allowed"
+      >
+        Sold out
+      </button>
+      {product.next_batch && (
+        <p class="text-sm text-brand-dark font-heading font-semibold mt-3 text-center">
+          Next batch: <span class="text-brand-orange">{product.next_batch}</span>
+        </p>
+      )}
+      {product.waitlist_kit_form_id && (
+        <div class="mt-5">
+          <WaitlistForm formId={product.waitlist_kit_form_id} id={`${id}-email`} />
+        </div>
+      )}
+      <slot name="after-button" />
+    </>
+  )}
+
+  {showBatchNote && product.batch_note && (
+    <p class="text-xs text-gray-600 leading-relaxed mt-4 pt-4 border-t border-black/10">{product.batch_note}</p>
+  )}
+</div>

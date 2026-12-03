@@ -1,6 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { album, chesterBuyUrl } from '../data/site';
+import { album } from '../data/site';
+import { availability, isInStock } from '../data/availability';
+
+const chester = availability.chester;
+const chesterInStock = isInStock(chester);
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -37,16 +41,22 @@ const structuredData = {
             A hand-built condenser that mounts between the strings in seconds and puts the natural sound of your upright bass in front of the audience.
           </p>
           <p class="mb-6">
-            <span class="font-heading font-extrabold text-3xl">$449</span>
-            <span class="text-gray-400 text-sm ml-2">introductory price</span>
+            <span class="font-heading font-extrabold text-3xl">${chester.price}</span>
+            <span class="text-gray-400 text-sm ml-2">{chesterInStock ? 'introductory price' : `sold out \u00b7 next batch ${chester.next_batch ?? 'soon'}`}</span>
           </p>
           <div class="flex flex-col sm:flex-row gap-3">
             <a href="/microphones/chester" class="text-center bg-brand-orange text-white font-heading font-bold px-6 py-3 rounded-lg hover:bg-orange-600 transition-colors">
               Meet Chester
             </a>
-            <a href={chesterBuyUrl} target="_blank" rel="noopener noreferrer" class="text-center border-2 border-white/30 text-white font-heading font-bold px-6 py-3 rounded-lg hover:border-brand-orange hover:text-brand-orange transition-colors">
-              Buy now
-            </a>
+            {chesterInStock ? (
+              <a href={chester.payment_link} target="_blank" rel="noopener noreferrer" class="text-center border-2 border-white/30 text-white font-heading font-bold px-6 py-3 rounded-lg hover:border-brand-orange hover:text-brand-orange transition-colors">
+                Buy now
+              </a>
+            ) : (
+              <a href="/microphones/chester#buy" class="text-center border-2 border-white/30 text-white font-heading font-bold px-6 py-3 rounded-lg hover:border-brand-orange hover:text-brand-orange transition-colors">
+                Join the waitlist
+              </a>
+            )}
           </div>
           <p class="text-gray-400 text-sm mt-4">30-day audition &middot; lifetime warranty &middot; free U.S. shipping</p>
         </div>

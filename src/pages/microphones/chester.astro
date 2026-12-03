@@ -1,5 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BuyBox from '../../components/BuyBox.astro';
+import WaitlistForm from '../../components/WaitlistForm.astro';
+import { availability, isInStock } from '../../data/availability';
+
+// Stock, price, Stripe link, and next-batch date live in src/data/availability.ts.
+const chester = availability.chester;
+const inStock = isInStock(chester);
 
 const priceValidUntil = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
 
@@ -15,9 +22,9 @@ const productSchema = {
   },
   offers: {
     '@type': 'Offer',
-    price: '449.00',
+    price: chester.price.toFixed(2),
     priceCurrency: 'USD',
-    availability: 'https://schema.org/InStock',
+    availability: inStock ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut',
     url: 'https://www.molinellomusic.com/microphones/chester',
     priceValidUntil,
     hasMerchantReturnPolicy: {
@@ -57,8 +64,6 @@ const productSchema = {
     },
   },
 };
-
-const buyNowUrl = 'https://buy.stripe.com/aFabJ12Ud2pbgar6qM8og0p';
 
 // Quote is transcribed from Edgar's public endorsement video on the Edgar Loudermilk
 // Band Facebook page. His run-on sentence is split at the final "and" and the filler
@@ -151,7 +156,7 @@ const fbPluginSrc = (videoUrl: string) =>
             Comparable boutique upright-bass mics run $650 and up. Chester is lighter, installs in under 30 seconds, and costs a third less.
           </p>
 
-          <div class="bg-brand-warm rounded-xl p-6 mb-4">
+          <div id="buy" class="bg-brand-warm rounded-xl p-5 sm:p-6 mb-4 scroll-mt-20">
             <a href="#endorsement" class="group block pb-4 mb-4 border-b border-black/10">
               <p class="text-sm text-gray-700 leading-snug">
                 <span class="font-heading font-semibold text-brand-dark">Endorsed by Edgar Loudermilk</span>
@@ -159,18 +164,9 @@ const fbPluginSrc = (videoUrl: string) =>
               </p>
               <p class="text-xs text-brand-orange font-heading font-semibold mt-1 group-hover:underline">See his endorsement &darr;</p>
             </a>
-            <div class="flex items-baseline gap-3 mb-1">
-              <p class="font-heading font-extrabold text-4xl text-brand-dark">$449</p>
-              <p class="text-sm text-gray-500">with free shipping</p>
-            </div>
-            <p class="text-xs text-gray-500 italic mb-1">Introductory price</p>
-            <p class="text-xs text-gray-500 italic mb-3">Built by hand in Highland, Utah</p>
-            <p class="text-sm text-brand-orange font-heading font-semibold mb-4">In stock and ready to ship</p>
-            <a href={buyNowUrl} target="_blank" rel="noopener noreferrer" class="block bg-brand-orange text-white font-heading font-bold px-6 py-3 rounded-lg hover:bg-orange-600 transition-colors text-center">
-              Buy Now
-            </a>
-            <p class="text-sm text-gray-700 font-heading font-semibold mt-3 text-center">30-day audition. If it's not your sound, send it back for a full refund.</p>
-            <p class="text-xs text-gray-500 mt-3 text-center">Secure checkout via Stripe &middot; all major cards accepted</p>
+            <BuyBox product={chester} id="buy-top">
+              <p slot="after-button" class="text-sm text-gray-700 font-heading font-semibold mt-3 text-center">30-day audition. If it's not your sound, send it back for a full refund.</p>
+            </BuyBox>
           </div>
         </div>
       </div>
@@ -740,33 +736,38 @@ const fbPluginSrc = (videoUrl: string) =>
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
       <h2 class="font-heading font-bold text-3xl mb-10 text-center">Ready to Get a Chester?</h2>
 
-      <div class="max-w-md mx-auto mb-16">
-        <div class="bg-brand-warm rounded-xl p-6 shadow-sm">
-          <p class="font-heading font-bold text-xl mb-2">Buy One Today</p>
-          <p class="text-gray-600 mb-4 text-sm">Chesters are built and ready to ship. First come, first served.</p>
-          <ul class="text-gray-600 text-sm space-y-1 mb-4">
-            <li>&#10003; Ships within 1 to 3 business days</li>
-            <li>&#10003; Free U.S. shipping with tracking</li>
-            <li>&#10003; 30-day audition period</li>
-          </ul>
-          <a href={buyNowUrl} target="_blank" rel="noopener noreferrer" class="block bg-brand-orange text-white font-heading font-bold px-6 py-3 rounded-lg hover:bg-orange-600 transition-colors text-center">
-            Buy Now
-          </a>
-          <p class="text-xs text-gray-500 mt-3 text-center">Secure checkout via Stripe &middot; all major cards accepted</p>
+      <div id="get-notified" class="max-w-md mx-auto scroll-mt-20">
+        <div class="bg-brand-warm rounded-xl p-5 sm:p-6 shadow-sm">
+          {inStock ? (
+            <>
+              <p class="font-heading font-bold text-xl mb-2">Buy One Today</p>
+              <p class="text-gray-600 mb-4 text-sm">Chesters are built and ready to ship. First come, first served.</p>
+              <ul class="text-gray-600 text-sm space-y-1 mb-4">
+                <li>&#10003; Ships within 1 to 3 business days</li>
+                <li>&#10003; Free U.S. shipping with tracking</li>
+                <li>&#10003; 30-day audition period</li>
+              </ul>
+            </>
+          ) : (
+            <>
+              <p class="font-heading font-bold text-xl mb-2">This Batch Is Sold Out</p>
+              <p class="text-gray-600 mb-4 text-sm">The next batch is on the bench. Join the list and I'll email you in sign-up order as mics are finished. No payment until yours is ready.</p>
+            </>
+          )}
+          <BuyBox product={chester} id="buy-bottom" showPrice={false} showBatchNote={inStock} />
         </div>
       </div>
 
-      <div class="flex items-center gap-4 max-w-md mx-auto mb-6">
-        <div class="flex-1 h-px bg-gray-200"></div>
-        <p class="text-gray-500 font-heading font-semibold text-sm uppercase tracking-wider">If the batch sells out</p>
-        <div class="flex-1 h-px bg-gray-200"></div>
-      </div>
-
-      <p class="text-gray-600 text-sm text-center max-w-md mx-auto mb-8">Chesters are built in small batches. If the current batch is spoken for, get on the list and I'll email you the moment the next one is ready.</p>
-
-      <div id="get-notified" class="max-w-2xl mx-auto scroll-mt-20">
-        <script async data-uid="560de3bcb1" src="https://molinello-music.kit.com/560de3bcb1/index.js" is:inline></script>
-      </div>
+      {inStock && chester.waitlist_kit_form_id && (
+        <div class="max-w-md mx-auto mt-12">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="flex-1 h-px bg-gray-200"></div>
+            <p class="text-gray-500 font-heading font-semibold text-sm uppercase tracking-wider">Not ready yet?</p>
+            <div class="flex-1 h-px bg-gray-200"></div>
+          </div>
+          <WaitlistForm formId={chester.waitlist_kit_form_id} id="waitlist-bottom" label="Get an email when the next batch is ready" />
+        </div>
+      )}
 
       <p class="text-center text-gray-700 font-heading font-semibold mt-12 italic">Built by hand, not pulled off a shelf.</p>
     </div>
@@ -777,9 +778,18 @@ const fbPluginSrc = (videoUrl: string) =>
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
       <h2 class="font-heading font-bold text-3xl mb-4">Your Bass Has a Voice. Chester Lets It Speak.</h2>
       <p class="text-gray-400 mb-8">If you're ready to finally hear your upright the way you always wished it sounded:</p>
-      <a href={buyNowUrl} target="_blank" rel="noopener noreferrer" class="inline-block bg-brand-orange text-white font-heading font-bold px-8 py-4 rounded-lg hover:bg-orange-600 transition-colors text-lg">
-        Buy a Chester
-      </a>
+      {inStock ? (
+        <a href={chester.payment_link} target="_blank" rel="noopener noreferrer" class="inline-block bg-brand-orange text-white font-heading font-bold px-8 py-4 rounded-lg hover:bg-orange-600 transition-colors text-lg">
+          Buy a Chester
+        </a>
+      ) : (
+        <>
+          <a href="#buy" class="inline-block bg-brand-orange text-white font-heading font-bold px-8 py-4 rounded-lg hover:bg-orange-600 transition-colors text-lg">
+            Join the waitlist
+          </a>
+          {chester.next_batch && <p class="text-gray-300 text-sm mt-4">Sold out for now &middot; next batch {chester.next_batch}</p>}
+        </>
+      )}
       <p class="text-gray-500 text-sm mt-6">30-day audition &middot; Lifetime warranty &middot; Free U.S. shipping</p>
       <p class="text-gray-500 text-sm mt-2">Not sure yet? <a href="mailto:info@molinellomusic.com" class="text-brand-orange hover:underline">Email me your question</a> &mdash; you'll get me, not a support desk.</p>
     </div>

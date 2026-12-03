@@ -4,8 +4,6 @@
 export const contactEmail = 'info@molinellomusic.com';
 export const contactPhone = '801-893-1171';
 
-export const chesterBuyUrl = 'https://buy.stripe.com/aFabJ12Ud2pbgar6qM8og0p';
-
 export const album = {
   band: 'Basin & Grange',
   title: 'Walk You Down the Road',
