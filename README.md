@@ -31,6 +31,37 @@ filter subscribers by that form in Kit, or tag them: in Kit, create a
 Visual Automation or Rule with **Trigger: subscribes to form (Chester)** →
 **Action: add tag "Chester waitlist"**.
 
+### Media files (static.molinellomusic.com)
+
+Large audio files (Chester sound samples) are served from
+`https://static.molinellomusic.com/chester/`, not from this repo. That's the S3
+bucket `static.molinellomusic.com` (AWS profile `musipal-admin`) behind
+CloudFront distribution `E2J388652WHG5Y`, which also serves the Basin & Grange
+album downloads.
+
+Upload or replace a file with the download header set, so the site's download
+buttons save it instead of opening it:
+
+```sh
+f=01-Chester-v2-Pizzicato.wav   # for .mp3, use --content-type audio/mpeg
+aws s3 cp "$f" "s3://static.molinellomusic.com/chester/$f" --profile musipal-admin \
+  --content-type audio/wav \
+  --content-disposition "attachment; filename=\"$f\"" \
+  --cache-control "public, max-age=86400"
+```
+
+CloudFront caches files for up to a day. When you replace a file under the
+same name, clear the cache so the new one shows right away:
+
+```sh
+aws cloudfront create-invalidation --profile musipal-admin \
+  --distribution-id E2J388652WHG5Y --paths "/chester/*"
+```
+
+The list of clips (titles, lengths, file names) is in
+`src/data/chester-samples.ts`. File sizes on the page come from the server at
+build time.
+
 ---
 
 # Astro Starter Kit: Minimal

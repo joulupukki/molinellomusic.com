@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BuyBox from '../../components/BuyBox.astro';
 import WaitlistForm from '../../components/WaitlistForm.astro';
+import AudioSamples from '../../components/AudioSamples.astro';
+import { chesterSamples, chesterSamplesCredit as credit } from '../../data/chester-samples';
 import { availability, isInStock } from '../../data/availability';
 
 // Stock, price, Stripe link, and next-batch date live in src/data/availability.ts.
@@ -369,6 +371,24 @@ const fbPluginSrc = (videoUrl: string) =>
       <p class="text-center text-gray-700 font-heading font-semibold mt-8 italic">
         The closest thing to studio-mic tone you can take on stage.
       </p>
+    </div>
+  </section>
+
+  <!-- Sound samples -->
+  <section id="sound-samples" class="py-16 md:py-24 bg-brand-charcoal text-white scroll-mt-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center">
+        <p class="text-brand-orange font-heading font-semibold tracking-wider uppercase text-sm mb-2">Sound Samples</p>
+        <h2 class="font-heading font-bold text-3xl md:text-4xl mb-4">Hear Chester, Unprocessed</h2>
+        <p class="text-gray-300 text-lg max-w-2xl mx-auto mb-10">
+          {credit.player} of {credit.band} on his {credit.instrument}, recorded straight through Chester. Play them here, or download the files and hear them on your own speakers.
+        </p>
+      </div>
+      <AudioSamples samples={chesterSamples} />
+      <div class="mt-8 text-sm text-gray-400 text-center space-y-1">
+        <p>Signal chain: {credit.chain.join(' \u2192 ')}</p>
+        <p>{credit.processing}</p>
+      </div>
     </div>
   </section>
 

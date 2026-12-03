@@ -1,0 +1,160 @@
+---
+// A list of audio clips, each with play/pause, a scrubber, and MP3/WAV
+// downloads. Built for dark (charcoal) sections. Audio isn't fetched until a
+// visitor presses play, and starting one clip pauses any other on the page.
+import type { AudioSample } from '../data/chester-samples';
+
+interface Props {
+  samples: AudioSample[];
+}
+
+const { samples } = Astro.props;
+
+const formatTime = (seconds: number) =>
+  `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+
+/** File size, e.g. "4.8 MB", read from the host at build time. Omitted if the host doesn't answer. */
+async function fileSize(url: string): Promise<string | null> {
+  try {
+    const response = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(10_000) });
+    const bytes = Number(response.headers.get('content-length'));
+    return response.ok && bytes > 0 ? `${(bytes / 1_000_000).toFixed(1)} MB` : null;
+  } catch {
+    return null;
+  }
+}
+
+const sizes = new Map(
+  await Promise.all(
+    samples.flatMap((s) => [s.mp3, s.wav]).map(async (url) => [url, await fileSize(url)] as const),
+  ),
+);
+
+const downloadClass =
+  'inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-1.5 text-xs font-heading font-semibold text-gray-200 hover:border-brand-orange hover:text-brand-orange transition-colors';
+---
+
+<ol class="space-y-3">
+  {samples.map((sample) => {
+    const label = `clip ${sample.number}, ${sample.title}`;
+    const files = [
+      { kind: 'MP3', url: sample.mp3, size: sizes.get(sample.mp3) },
+      { kind: 'WAV', url: sample.wav, size: sizes.get(sample.wav) },
+    ];
+    return (
+      <li class="rounded-xl bg-white/5 ring-1 ring-white/10 p-4 sm:p-5" data-sample>
+        <audio preload="none" src={sample.mp3}></audio>
+        <div class="flex items-center gap-4">
+          <button
+            type="button"
+            data-play
+            data-label={label}
+            aria-label={`Play ${label}`}
+            class="shrink-0 w-12 h-12 rounded-full bg-brand-orange hover:bg-orange-600 transition-colors flex items-center justify-center cursor-pointer"
+          >
+            <svg data-icon-play viewBox="0 0 24 24" class="w-5 h-5 ml-0.5 fill-white" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.53.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5Z" /></svg>
+            <svg data-icon-pause hidden viewBox="0 0 24 24" class="w-5 h-5 fill-white" aria-hidden="true"><rect x="5.5" y="4" width="4.5" height="16" rx="1" /><rect x="14" y="4" width="4.5" height="16" rx="1" /></svg>
+          </button>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-baseline justify-between gap-3">
+              <p class="font-heading font-bold text-white truncate">
+                <span class="text-brand-orange mr-2 tabular-nums">{sample.number}</span>{sample.title}
+              </p>
+              <p class="text-xs text-gray-400 tabular-nums shrink-0">
+                <span data-current>0:00</span> / <span data-duration>{formatTime(sample.duration)}</span>
+              </p>
+            </div>
+            {sample.note && <p class="text-sm text-gray-400 mt-0.5">{sample.note}</p>}
+            <input
+              type="range"
+              data-seek
+              min="0"
+              max={sample.duration}
+              step="0.1"
+              value="0"
+              aria-label={`Position in ${label}`}
+              class="w-full mt-2 accent-brand-orange cursor-pointer"
+            />
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 mt-3 sm:pl-16">
+          <span class="hidden sm:inline text-xs text-gray-400 mr-1">Download</span>
+          {files.map((file) => (
+            <a href={file.url} download class={downloadClass}>
+              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-none stroke-current" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>
+              {file.kind}{file.size && <span class="font-normal text-gray-400">&middot; {file.size}</span>}
+              <span class="sr-only">of {label}</span>
+            </a>
+          ))}
+        </div>
+      </li>
+    );
+  })}
+</ol>
+
+<script>
+  const formatTime = (seconds: number) =>
+    `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-sample]'));
+  const allAudio = rows.map((row) => row.querySelector('audio')!);
+
+  for (const row of rows) {
+    const audio = row.querySelector('audio')!;
+    const button = row.querySelector<HTMLButtonElement>('[data-play]')!;
+    const playIcon = row.querySelector<SVGElement>('[data-icon-play]')!;
+    const pauseIcon = row.querySelector<SVGElement>('[data-icon-pause]')!;
+    const seek = row.querySelector<HTMLInputElement>('[data-seek]')!;
+    const current = row.querySelector<HTMLElement>('[data-current]')!;
+    const duration = row.querySelector<HTMLElement>('[data-duration]')!;
+    const label = button.dataset.label ?? 'clip';
+    let dragging = false;
+
+    const showPlaying = (playing: boolean) => {
+      playIcon.toggleAttribute('hidden', playing);
+      pauseIcon.toggleAttribute('hidden', !playing);
+      button.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${label}`);
+      row.classList.toggle('ring-brand-orange/60', playing);
+      row.classList.toggle('ring-white/10', !playing);
+    };
+
+    button.addEventListener('click', () => {
+      if (audio.paused) {
+        for (const other of allAudio) if (other !== audio) other.pause();
+        audio.play().catch(() => showPlaying(false));
+      } else {
+        audio.pause();
+      }
+    });
+
+    audio.addEventListener('play', () => showPlaying(true));
+    audio.addEventListener('pause', () => showPlaying(false));
+    audio.addEventListener('waiting', () => button.classList.add('animate-pulse'));
+    audio.addEventListener('playing', () => button.classList.remove('animate-pulse'));
+    audio.addEventListener('ended', () => {
+      audio.currentTime = 0;
+      seek.value = '0';
+      current.textContent = formatTime(0);
+    });
+    audio.addEventListener('loadedmetadata', () => {
+      if (Number.isFinite(audio.duration)) {
+        seek.max = String(audio.duration);
+        duration.textContent = formatTime(audio.duration);
+      }
+    });
+    audio.addEventListener('timeupdate', () => {
+      if (!dragging) seek.value = String(audio.currentTime);
+      current.textContent = formatTime(audio.currentTime);
+    });
+
+    seek.addEventListener('pointerdown', () => (dragging = true));
+    seek.addEventListener('pointerup', () => (dragging = false));
+    seek.addEventListener('input', () => {
+      current.textContent = formatTime(Number(seek.value));
+    });
+    seek.addEventListener('change', () => {
+      dragging = false;
+      audio.currentTime = Number(seek.value);
+    });
+  }
+</script>
