@@ -42,14 +42,14 @@ export const chesterSamples: AudioSample[] = [
   },
   {
     number: '02',
-    title: 'Up-tempo line with fills',
+    title: 'Shenandoah',
     duration: 39,
     mp3: `${media}/02-Chester-v2-Pizzicato.mp3`,
     wav: `${media}/02-Chester-v2-Pizzicato.wav`,
   },
   {
     number: '03',
-    title: 'Extended take, low to high',
+    title: 'Blue Bossa',
     duration: 79,
     mp3: `${media}/03-Chester-v2-Pizzicato.mp3`,
     wav: `${media}/03-Chester-v2-Pizzicato.wav`,
