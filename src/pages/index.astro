@@ -2,9 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { album } from '../data/site';
 import { availability, isInStock } from '../data/availability';
+import HeroSample from '../components/HeroSample.astro';
+import { chesterSamples, chesterSamplesCredit } from '../data/chester-samples';
 
 const chester = availability.chester;
 const chesterInStock = isInStock(chester);
+const heroSample = chesterSamples.find((s) => s.number === '03')!;
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -40,6 +43,13 @@ const structuredData = {
           <p class="text-gray-300 text-lg md:text-xl leading-relaxed mb-6 max-w-lg">
             A hand-built condenser that mounts between the strings in seconds and puts the natural sound of your upright bass in front of the audience.
           </p>
+          <div class="mb-8">
+            <HeroSample
+              sample={heroSample}
+              caption={`${chesterSamplesCredit.player} on upright, straight through Chester`}
+              moreHref="/microphones/chester#sound-samples"
+            />
+          </div>
           <p class="mb-6">
             <span class="font-heading font-extrabold text-3xl">${chester.price}</span>
             <span class="text-gray-400 text-sm ml-2">{chesterInStock ? 'introductory price' : `sold out \u00b7 next batch ${chester.next_batch ?? 'soon'}`}</span>
