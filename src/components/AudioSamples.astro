@@ -80,7 +80,7 @@ const downloadClass =
         <div class="flex flex-wrap items-center gap-2 mt-3 sm:pl-16">
           <span class="hidden sm:inline text-xs text-gray-400 mr-1">Download</span>
           {files.map((file) => (
-            <a href={file.url} download class={downloadClass}>
+            <a href={file.url} download data-track="sample_download" data-track-clip={`${sample.number} ${sample.title}`} data-track-format={file.kind.toLowerCase()} class={downloadClass}>
               <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-none stroke-current" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>
               {file.kind}{file.size && <span class="font-normal text-gray-400">&middot; {file.size}</span>}
               <span class="sr-only">of {label}</span>
@@ -109,6 +109,7 @@ const downloadClass =
     const duration = row.querySelector<HTMLElement>('[data-duration]')!;
     const label = button.dataset.label ?? 'clip';
     let dragging = false;
+    let reported = false;
 
     const showPlaying = (playing: boolean) => {
       playIcon.toggleAttribute('hidden', playing);
@@ -127,7 +128,13 @@ const downloadClass =
       }
     });
 
-    audio.addEventListener('play', () => showPlaying(true));
+    audio.addEventListener('play', () => {
+      showPlaying(true);
+      if (!reported) {
+        reported = true;
+        (window as any).gtag?.('event', 'sample_play', { clip: label.replace(/^clip (\d+), /, '$1 '), location: 'product_page' });
+      }
+    });
     audio.addEventListener('pause', () => showPlaying(false));
     audio.addEventListener('waiting', () => button.classList.add('animate-pulse'));
     audio.addEventListener('playing', () => button.classList.remove('animate-pulse'));

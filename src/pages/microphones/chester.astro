@@ -93,6 +93,17 @@ const liveReel = {
   poster: '/images/chester/edgar-live-poster.jpg' as string | null,
 };
 
+// Owner quotes, shown in the "Musicians Tell Me the Same Thing" section.
+// Add one entry per quote; only use words an owner actually sent, with their
+// OK to publish. Owners are asked for quotes on /chester (the QR-code page).
+const ownerQuotes = [
+  {
+    quote: 'It sounded so good I didn\u2019t want to stop playing. So much so that when the concert was over I stayed playing alone in the hall just to listen more.',
+    name: 'Mario C.',
+    context: 'after his first concert with Chester',
+  },
+];
+
 // Click-to-load: no Facebook code touches the page until a visitor presses play.
 const fbPluginSrc = (videoUrl: string) =>
   `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(videoUrl)}&show_text=false&width=300&autoplay=true`;
@@ -172,6 +183,30 @@ const fbPluginSrc = (videoUrl: string) =>
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Sound samples -->
+  <section id="sound-samples" class="py-16 md:py-24 bg-brand-charcoal text-white scroll-mt-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center">
+        <p class="text-brand-orange font-heading font-semibold tracking-wider uppercase text-sm mb-2">Sound Samples</p>
+        <h2 class="font-heading font-bold text-3xl md:text-4xl mb-4">Hear Chester, Unprocessed</h2>
+        <p class="text-gray-300 text-lg max-w-2xl mx-auto mb-10">
+          {credit.player} of {credit.band} on his {credit.instrument}, recorded straight through Chester. Play them here, or download the files and hear them on your own speakers.
+        </p>
+        <p class="text-gray-400 max-w-2xl mx-auto -mt-6 mb-10">
+          <span class="text-white font-heading font-semibold">Listen for</span> the fundamental warmth and wooden resonance of the bass, the growl and air of the strings, clarity without harshness, and fullness without boom. Nothing hyped, nothing missing.
+        </p>
+      </div>
+      <AudioSamples samples={chesterSamples} />
+      <div class="mt-8 text-sm text-gray-400 text-center space-y-1">
+        <p>Signal chain: {credit.chain.join(' \u2192 ')}</p>
+        <p>{credit.processing}</p>
+      </div>
+      <p class="text-center text-white font-heading font-semibold mt-10 italic">
+        The closest thing to studio-mic tone you can take on stage.
+      </p>
     </div>
   </section>
 
@@ -294,50 +329,30 @@ const fbPluginSrc = (videoUrl: string) =>
 
   <!-- Features -->
   <section class="py-16 md:py-24 bg-brand-charcoal text-white">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
       <div class="text-center mb-12">
         <p class="text-brand-orange font-heading font-semibold tracking-wider uppercase text-sm mb-2">Features</p>
         <h2 class="font-heading font-bold text-3xl md:text-4xl mb-4">What Makes Chester Different</h2>
         <p class="text-gray-400 max-w-2xl mx-auto">Every detail came from gigging with Chester and listening to bassists who actually use one.</p>
       </div>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="grid sm:grid-cols-2 gap-6">
         {[
-          {
-            title: '190 grams',
-            body: 'Just under 7 oz. About half the weight of most stage condensers. Your bass barely notices it.',
-          },
-          {
-            title: 'Installs in Under 30 Seconds',
-            body: 'No more velcro strap. No bulky body. It mounts between the strings below the bridge in seconds.',
-          },
-          {
-            title: 'Tuned for Upright Bass',
-            body: 'The circuit is tuned to upright bass. Flat response through the fundamentals, with a gentle high cut after 7k. No surprise EQ peaks.',
-          },
-          {
-            title: '40 Hz Low Cut',
-            body: 'A built-in filter cuts stage rumble before it hits the board. Cleaner low end. More gain before feedback.',
-          },
-          {
-            title: 'Keyed Swivel',
-            body: 'Aim the capsule wherever you want it. Set the angle once and it stays put.',
-          },
           {
             title: 'Medium Cardioid Capsule',
             body: 'A medium-size cardioid capsule resists stage feedback better than a large-diaphragm condenser, while staying round and even across the whole register of the bass.',
           },
           {
-            title: 'Neutrik XLR Connector',
-            body: 'A short cable off the head basket ends in a high-quality Neutrik male XLR. Plug in any standard XLR cable, or go straight into a wireless transmitter. The included clip secures your cable to the mic itself, so nothing extra touches the tailpiece.',
+            title: 'Tuned for Upright Bass',
+            body: 'Flat through the fundamentals, a built-in 40 Hz low cut for stage rumble, and a gentle high cut after 7k. No surprise EQ peaks, and more gain before feedback.',
           },
           {
-            title: 'Plug and Play',
-            body: 'The low and high cut filters live inside the circuit, so all you need is 48V phantom power. No fancy preamps. No drastic EQ tweaks at the board.',
+            title: 'Neutrik XLR, Wireless-Ready',
+            body: 'A short cable off the head basket ends in a high-quality Neutrik male XLR. Plug in any standard XLR cable, or go straight into a wireless transmitter.',
           },
           {
             title: 'Air-Tight Hard Case',
-            body: 'Every Chester ships in an air-tight hard-shell carrying case.',
+            body: 'Every Chester ships in an air-tight hard-shell carrying case, so it travels to the gig as safely as your bass does.',
           },
         ].map(item => (
           <div class="bg-brand-dark/50 border border-white/10 rounded-lg p-6">
@@ -345,49 +360,6 @@ const fbPluginSrc = (videoUrl: string) =>
             <p class="text-gray-300 leading-relaxed text-sm">{item.body}</p>
           </div>
         ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Tone section -->
-  <section class="py-16 md:py-24 bg-brand-warm">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
-      <h2 class="font-heading font-bold text-3xl mb-8 text-center">The Natural Tone You've Been Chasing</h2>
-      <p class="text-gray-600 text-lg text-center mb-8">A balanced, consistent, round sound of your bass. Nothing hyped, nothing missing.</p>
-      <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4 max-w-3xl mx-auto">
-        {[
-          'The fundamental warmth of the bass',
-          'The wooden resonance',
-          'The growl and air',
-          'The clarity without harshness',
-          'The fullness without boom',
-          'The same tone every night',
-        ].map(item => (
-          <div class="bg-white rounded-lg p-4 shadow-sm text-center">
-            <p class="text-gray-700 font-heading font-semibold text-sm">{item}</p>
-          </div>
-        ))}
-      </div>
-      <p class="text-center text-gray-700 font-heading font-semibold mt-8 italic">
-        The closest thing to studio-mic tone you can take on stage.
-      </p>
-    </div>
-  </section>
-
-  <!-- Sound samples -->
-  <section id="sound-samples" class="py-16 md:py-24 bg-brand-charcoal text-white scroll-mt-20">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6">
-      <div class="text-center">
-        <p class="text-brand-orange font-heading font-semibold tracking-wider uppercase text-sm mb-2">Sound Samples</p>
-        <h2 class="font-heading font-bold text-3xl md:text-4xl mb-4">Hear Chester, Unprocessed</h2>
-        <p class="text-gray-300 text-lg max-w-2xl mx-auto mb-10">
-          {credit.player} of {credit.band} on his {credit.instrument}, recorded straight through Chester. Play them here, or download the files and hear them on your own speakers.
-        </p>
-      </div>
-      <AudioSamples samples={chesterSamples} />
-      <div class="mt-8 text-sm text-gray-400 text-center space-y-1">
-        <p>Signal chain: {credit.chain.join(' \u2192 ')}</p>
-        <p>{credit.processing}</p>
       </div>
     </div>
   </section>
@@ -538,13 +510,17 @@ const fbPluginSrc = (videoUrl: string) =>
         <p>There's a moment, usually on the first note, where they smile.</p>
       </div>
 
-      <figure class="mt-12 bg-brand-warm rounded-xl p-8 md:p-10 relative text-left">
-        <span aria-hidden="true" class="font-heading text-7xl md:text-8xl text-brand-orange leading-none absolute -top-2 left-4 opacity-25 select-none">&ldquo;</span>
-        <blockquote class="text-brand-dark text-lg md:text-xl font-heading italic leading-relaxed relative">
-          It sounded so good I didn't want to stop playing. So much so that when the concert was over I stayed playing alone in the hall just to listen more.
-        </blockquote>
-        <figcaption class="text-sm text-gray-500 mt-4">&mdash; Mario C., after his first concert with Chester</figcaption>
-      </figure>
+      <div class={`mt-12 grid gap-6 ${ownerQuotes.length > 1 ? 'md:grid-cols-2' : ''}`}>
+        {ownerQuotes.map(q => (
+          <figure class="bg-brand-warm rounded-xl p-8 md:p-10 relative text-left">
+            <span aria-hidden="true" class="font-heading text-7xl md:text-8xl text-brand-orange leading-none absolute -top-2 left-4 opacity-25 select-none">&ldquo;</span>
+            <blockquote class="text-brand-dark text-lg md:text-xl font-heading italic leading-relaxed relative">
+              {q.quote}
+            </blockquote>
+            <figcaption class="text-sm text-gray-500 mt-4">&mdash; {q.name}{q.context && `, ${q.context}`}</figcaption>
+          </figure>
+        ))}
+      </div>
 
       <p class="text-brand-dark font-heading font-bold text-xl mt-10 italic">That moment is what this mic was built for.</p>
     </div>
@@ -651,7 +627,7 @@ const fbPluginSrc = (videoUrl: string) =>
 
   <!-- Specs -->
   <section id="specs" class="py-16 md:py-24 bg-brand-charcoal text-white scroll-mt-20">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
       <h2 class="font-heading font-bold text-3xl mb-10 text-center">Chester Technical Specs</h2>
       <div class="grid sm:grid-cols-2 gap-x-12 gap-y-4">
         {[
@@ -674,11 +650,20 @@ const fbPluginSrc = (videoUrl: string) =>
           </div>
         ))}
       </div>
+
+      <div class="mt-16">
+        <h3 class="font-heading font-bold text-2xl mb-3 text-center">Frequency Response</h3>
+        <p class="text-gray-300 text-center max-w-2xl mx-auto mb-8">The mids stay flat, so there are no hyped peaks to invite feedback on stage. The gentle low-end roll-off is intentional. When Chester is mounted on your bass, the proximity effect fills in the body and warmth, capturing how your bass actually sounds.</p>
+        <div class="bg-white rounded-xl shadow-md p-4 md:p-8">
+          <img src="/images/chester/chester-v2-frequency-response.svg" alt="Chester frequency response curve, showing a 40 Hz low cut, a flat response from roughly 100 Hz through 5 kHz, and a natural high cut starting around 7 kHz." class="w-full h-auto" />
+          <p class="text-xs text-gray-500 text-center mt-4">Response normalized to 0dB at 1kHz.</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section id="faq" class="py-16 md:py-24 scroll-mt-20">
+  <section id="faq" class="py-16 md:py-24 bg-brand-warm scroll-mt-20">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
       <h2 class="font-heading font-bold text-3xl mb-10 text-center">Questions Bassists Ask Before Buying</h2>
       <div class="space-y-6">
@@ -739,18 +724,6 @@ const fbPluginSrc = (videoUrl: string) =>
     </div>
   </section>
 
-  <!-- Measured response chart -->
-  <section class="py-16 md:py-24 bg-brand-warm">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      <h2 class="font-heading font-bold text-3xl mb-3 text-center">Chester Frequency Response</h2>
-      <p class="text-gray-600 text-center max-w-2xl mx-auto mb-8">The mids stay flat, so there are no hyped peaks to invite feedback on stage. The gentle low-end roll-off is intentional. When Chester is mounted on your bass, the proximity effect fills in the body and warmth, capturing how your bass actually sounds.</p>
-      <div class="bg-white rounded-xl shadow-md p-4 md:p-8">
-        <img src="/images/chester/chester-v2-frequency-response.svg" alt="Chester frequency response curve, showing a 40 Hz low cut, a flat response from roughly 100 Hz through 5 kHz, and a natural high cut starting around 7 kHz." class="w-full h-auto" />
-        <p class="text-xs text-gray-500 text-center mt-4">Response normalized to 0dB at 1kHz.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- Ordering -->
   <section class="py-16 md:py-24">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
@@ -799,12 +772,12 @@ const fbPluginSrc = (videoUrl: string) =>
       <h2 class="font-heading font-bold text-3xl mb-4">Your Bass Has a Voice. Chester Lets It Speak.</h2>
       <p class="text-gray-400 mb-8">If you're ready to finally hear your upright the way you always wished it sounded:</p>
       {inStock ? (
-        <a href={chester.payment_link} target="_blank" rel="noopener noreferrer" class="inline-block bg-brand-orange text-white font-heading font-bold px-8 py-4 rounded-lg hover:bg-orange-600 transition-colors text-lg">
+        <a href={chester.payment_link} data-track="begin_checkout" data-track-item="chester" data-track-location="product_bottom_cta" target="_blank" rel="noopener noreferrer" class="inline-block bg-brand-orange text-white font-heading font-bold px-8 py-4 rounded-lg hover:bg-orange-600 transition-colors text-lg">
           Buy a Chester
         </a>
       ) : (
         <>
-          <a href="#buy" class="inline-block bg-brand-orange text-white font-heading font-bold px-8 py-4 rounded-lg hover:bg-orange-600 transition-colors text-lg">
+          <a href="#buy" data-track="waitlist_click" data-track-location="product_bottom_cta" class="inline-block bg-brand-orange text-white font-heading font-bold px-8 py-4 rounded-lg hover:bg-orange-600 transition-colors text-lg">
             Join the waitlist
           </a>
           {chester.next_batch && <p class="text-gray-300 text-sm mt-4">Sold out for now &middot; next batch {chester.next_batch}</p>}

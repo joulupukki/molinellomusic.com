@@ -56,7 +56,7 @@ export const chesterSamples: AudioSample[] = [
   },
   {
     number: '04',
-    title: 'Arco, slow E minor scale',
+    title: 'Arco, slow scale',
     duration: 22,
     mp3: `${media}/04-Chester-v2-Arco.mp3`,
     wav: `${media}/04-Chester-v2-Arco.wav`,

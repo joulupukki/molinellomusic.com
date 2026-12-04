@@ -59,11 +59,11 @@ const structuredData = {
               Meet Chester
             </a>
             {chesterInStock ? (
-              <a href={chester.payment_link} target="_blank" rel="noopener noreferrer" class="text-center border-2 border-white/30 text-white font-heading font-bold px-6 py-3 rounded-lg hover:border-brand-orange hover:text-brand-orange transition-colors">
+              <a href={chester.payment_link} data-track="begin_checkout" data-track-item="chester" data-track-location="home_hero" target="_blank" rel="noopener noreferrer" class="text-center border-2 border-white/30 text-white font-heading font-bold px-6 py-3 rounded-lg hover:border-brand-orange hover:text-brand-orange transition-colors">
                 Buy now
               </a>
             ) : (
-              <a href="/microphones/chester#buy" class="text-center border-2 border-white/30 text-white font-heading font-bold px-6 py-3 rounded-lg hover:border-brand-orange hover:text-brand-orange transition-colors">
+              <a href="/microphones/chester#buy" data-track="waitlist_click" data-track-location="home_hero" class="text-center border-2 border-white/30 text-white font-heading font-bold px-6 py-3 rounded-lg hover:border-brand-orange hover:text-brand-orange transition-colors">
                 Join the waitlist
               </a>
             )}

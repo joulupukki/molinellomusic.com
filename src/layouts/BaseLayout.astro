@@ -58,6 +58,21 @@ const isGroupActive = (group: NavGroup) =>
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-NPRTSJLMQ7');
+
+      // Click tracking: <a data-track="event_name" data-track-location="home_hero">
+      // sends event_name to Google Analytics with each data-track-* attribute as a
+      // parameter (data-track-location -> location).
+      document.addEventListener('click', function (e) {
+        var el = e.target instanceof Element ? e.target.closest('[data-track]') : null;
+        if (!el) return;
+        var params = { transport_type: 'beacon' };
+        for (var key in el.dataset) {
+          if (key.indexOf('track') === 0 && key !== 'track') {
+            params[key.slice(5).replace(/^./, function (c) { return c.toLowerCase(); }).replace(/[A-Z]/g, function (c) { return '_' + c.toLowerCase(); })] = el.dataset[key];
+          }
+        }
+        gtag('event', el.dataset.track, params);
+      });
     </script>
 
     <title>{title}</title>

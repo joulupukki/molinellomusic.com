@@ -71,6 +71,7 @@ const {
         done.className = 'rounded-lg bg-white border border-brand-orange/40 px-4 py-3 text-sm text-brand-dark font-heading font-semibold';
         done.textContent = form.dataset.success ?? 'You’re on the list.';
         form.replaceWith(done);
+        (window as any).gtag?.('event', 'generate_lead', { form: 'waitlist', form_id: form.action.match(/forms\/(\d+)/)?.[1] });
       } catch {
         // Let Kit handle it on its own page (validation errors, outages).
         form.submit();

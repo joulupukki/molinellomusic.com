@@ -21,6 +21,7 @@ const length = `${Math.floor(sample.duration / 60)}:${String(sample.duration % 6
     <button
       type="button"
       data-play
+      data-clip={`${sample.number} ${sample.title}`}
       aria-label={`Hear Chester: ${sample.title}`}
       class="shrink-0 inline-flex items-center gap-2.5 bg-white text-brand-dark font-heading font-bold pl-2 pr-5 py-2 rounded-full hover:bg-brand-warm transition-colors cursor-pointer"
     >
@@ -57,6 +58,7 @@ const length = `${Math.floor(sample.duration / 60)}:${String(sample.duration % 6
     const playIcon = root.querySelector<SVGElement>('[data-icon-play]')!;
     const pauseIcon = root.querySelector<SVGElement>('[data-icon-pause]')!;
     const total = time.textContent;
+    let reported = false;
 
     const show = (playing: boolean) => {
       playIcon.toggleAttribute('hidden', playing);
@@ -68,7 +70,13 @@ const length = `${Math.floor(sample.duration / 60)}:${String(sample.duration % 6
       if (audio.paused) audio.play().catch(() => show(false));
       else audio.pause();
     });
-    audio.addEventListener('play', () => show(true));
+    audio.addEventListener('play', () => {
+      show(true);
+      if (!reported) {
+        reported = true;
+        (window as any).gtag?.('event', 'sample_play', { clip: button.dataset.clip, location: 'home_hero' });
+      }
+    });
     audio.addEventListener('pause', () => show(false));
     audio.addEventListener('waiting', () => button.classList.add('animate-pulse'));
     audio.addEventListener('playing', () => button.classList.remove('animate-pulse'));

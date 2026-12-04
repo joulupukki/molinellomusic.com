@@ -34,6 +34,9 @@ const inStock = isInStock(product);
       </p>
       <a
         href={product.payment_link}
+        data-track="begin_checkout"
+        data-track-item={product.name.toLowerCase()}
+        data-track-location={id}
         target="_blank"
         rel="noopener noreferrer"
         class="block bg-brand-orange text-white font-heading font-bold px-6 py-3 rounded-lg hover:bg-orange-600 transition-colors text-center"
