@@ -35,28 +35,28 @@ export const chesterSamplesCredit = {
 export const chesterSamples: AudioSample[] = [
   {
     number: '01',
-    title: 'Pizzicato',
+    title: 'Bluegrass rhythm',
     duration: 24,
     mp3: `${media}/01-Chester-v2-Pizzicato.mp3`,
     wav: `${media}/01-Chester-v2-Pizzicato.wav`,
   },
   {
     number: '02',
-    title: 'Pizzicato',
+    title: 'Up-tempo line with fills',
     duration: 39,
     mp3: `${media}/02-Chester-v2-Pizzicato.mp3`,
     wav: `${media}/02-Chester-v2-Pizzicato.wav`,
   },
   {
     number: '03',
-    title: 'Pizzicato',
+    title: 'Extended take, low to high',
     duration: 79,
     mp3: `${media}/03-Chester-v2-Pizzicato.mp3`,
     wav: `${media}/03-Chester-v2-Pizzicato.wav`,
   },
   {
     number: '04',
-    title: 'Arco',
+    title: 'Arco, slow E minor scale',
     duration: 22,
     mp3: `${media}/04-Chester-v2-Arco.mp3`,
     wav: `${media}/04-Chester-v2-Arco.wav`,
