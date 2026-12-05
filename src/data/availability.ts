@@ -55,7 +55,7 @@ export const availability = {
   chester: {
     name: 'Chester',
     status: 'in_stock',
-    quantity_available: 2,
+    quantity_available: 1,
     next_batch: 'Late December 2026',
     payment_link: 'https://buy.stripe.com/aFabJ12Ud2pbgar6qM8og0p',
     price: 449,
