@@ -59,10 +59,9 @@ export const availability = {
     next_batch: 'Late December 2026',
     payment_link: 'https://buy.stripe.com/aFabJ12Ud2pbgar6qM8og0p',
     price: 449,
-    price_note: 'Introductory price',
     waitlist_kit_form_id: '9489020',
     batch_note:
-      'Each Chester is built and tested by hand in small batches in Highland, Utah. When a batch sells out, join the list and I’ll email you in sign-up order as mics are finished. No payment until yours is ready.',
+      'Each Chester is built and tested by hand in small batches in Highland, Utah. When a batch sells out, join the list and I’ll email you when the next batch is ready.',
   },
 } satisfies Record<string, ProductAvailability>;
 
