@@ -29,7 +29,7 @@ export interface ProductAvailability {
   /** `in_stock` shows Buy now; `sold_out` shows a disabled Sold out button and the waitlist signup. */
   status: StockStatus;
   /**
-   * Optional. When set and status is `in_stock`, the page shows "In stock: N".
+   * Optional. When set and status is `in_stock`, the page shows "N left in this batch".
    * Setting it to 0 makes the page show Sold out, whatever `status` says.
    */
   quantity_available?: number;

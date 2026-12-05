@@ -30,7 +30,7 @@ const inStock = isInStock(product);
   {inStock ? (
     <>
       <p class="text-sm text-brand-orange font-heading font-semibold mb-4">
-        {product.quantity_available ? `In stock: ${product.quantity_available}` : 'In stock and ready to ship'}
+        {product.quantity_available ? `${product.quantity_available} left in this batch` : 'In stock and ready to ship'}
       </p>
       <a
         href={product.payment_link}
