@@ -14,6 +14,10 @@ interface Props {
 
 const { product, id, showPrice = true, showBatchNote = true } = Astro.props;
 const inStock = isInStock(product);
+// Show the count only when stock is this low; otherwise "In stock and ready to ship".
+const LOW_STOCK_THRESHOLD = 2;
+const qty = product.quantity_available;
+const stockLine = qty && qty <= LOW_STOCK_THRESHOLD ? `${qty} left in this batch` : 'In stock and ready to ship';
 ---
 
 <div data-availability={inStock ? 'in_stock' : 'sold_out'}>
@@ -30,7 +34,7 @@ const inStock = isInStock(product);
   {inStock ? (
     <>
       <p class="text-sm text-brand-orange font-heading font-semibold mb-4">
-        {product.quantity_available ? `${product.quantity_available} left in this batch` : 'In stock and ready to ship'}
+        {stockLine}
       </p>
       <a
         href={product.payment_link}

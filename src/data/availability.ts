@@ -29,7 +29,7 @@ export interface ProductAvailability {
   /** `in_stock` shows Buy now; `sold_out` shows a disabled Sold out button and the waitlist signup. */
   status: StockStatus;
   /**
-   * Optional. When set and status is `in_stock`, the page shows "N left in this batch".
+   * Optional. When set and status is `in_stock`, the page shows "N left in this batch" once N is 2 or fewer (otherwise "In stock and ready to ship").
    * Setting it to 0 makes the page show Sold out, whatever `status` says.
    */
   quantity_available?: number;
@@ -55,7 +55,7 @@ export const availability = {
   chester: {
     name: 'Chester',
     status: 'in_stock',
-    quantity_available: 1,
+    quantity_available: 5,
     next_batch: 'Late December 2026',
     payment_link: 'https://buy.stripe.com/aFabJ12Ud2pbgar6qM8og0p',
     price: 449,
