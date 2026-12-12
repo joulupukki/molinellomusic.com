@@ -95,33 +95,32 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <ul class="space-y-3 text-gray-700 leading-relaxed">
 
         <li>
-          <strong>Gain, Volume, Boost:</strong> +25 dBu, +17 dBu, +6 dBu respectively
+          <strong>Gain and Boost:</strong> +26 dBu, +16 dBu respectively
           <ul class="list-disc pl-6 mt-2 space-y-1 text-gray-600">
-            <li>-&infin; for Gain , Volume</li>
+            <li>-&infin; for Gain</li>
           </ul>
         </li>
 
         <li>
-          <strong>HPF / Notch:</strong> 68–440 Hz (Butterworth 2nd order)
+          <strong>HPF / Notch:</strong> 60–350 Hz
           <ul class="list-disc pl-6 mt-2 space-y-1 text-gray-600">
             <li>High Pass @ -12 dB/octave</li>
-            <li>Notch: 5 &lt; Q &lt; 15</li>
           </ul>
         </li>
 
-        <li><strong>Low Control:</strong> @ 100 Hz +/- 12 dB</li>
+        <li><strong>Low Control:</strong> @ 120 Hz +/- 12 dB</li>
 
-        <li><strong>High Shelf:</strong> @ 4 kHz +/- 12 dB</li>
+        <li><strong>High Shelf:</strong> Starts 1k, +/-10 dB @ 11 kHz</li>
 
         <li>
           <strong>Parametric Mid:</strong> +/- 9 dB
           <ul class="list-disc pl-6 mt-2 space-y-1 text-gray-600">
-            <li>Low Range: 103 – 880 Hz, 0.5 &lt; Q &lt; 5</li>
-            <li>High Range: 435 – 3700 Hz, 2 &lt; Q &lt; 20</li>
+            <li>Low Range: 95 – 855 Hz, 0.5 &lt; Q &lt; 5</li>
+            <li>High Range: 435 – 3500 Hz, 2 &lt; Q &lt; 20</li>
           </ul>
         </li>
 
-        <li><strong>Frequency Response:</strong> 68 Hz – 20 kHz</li>
+        <li><strong>Frequency Response:</strong> 60 Hz – 20 kHz</li>
 
         <li><strong>THD:</strong> &lt; 0.02 %</li>
 
