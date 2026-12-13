@@ -4,297 +4,310 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Gamma PreQ - Acoustic Guitar Preamp, EQ & Boost"
-  description="The Gamma PreQ is an acoustic guitar preamp, EQ, and boost pedal. Plenty of clean gain, flexible EQ, and a dedicated boost."
+  description="The Gamma PreQ is an acoustic guitar preamp, EQ, and boost pedal featuring 30V internal headroom, discrete JFET input, parametric mids, HPF/notch, and a +16 dB boost."
   ogImage="/images/pedals/gamma-preq2.jpeg"
   noindex={true}
 >
-  <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-  />
-
+  <!-- Hero -->
   <section class="bg-brand-dark text-white py-16 md:py-24">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
       <h1 class="font-heading font-extrabold text-4xl md:text-5xl mb-3">
         Gamma PreQ
       </h1>
-      <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+      <p class="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto">
         Acoustic Guitar Preamp, EQ &amp; Boost
       </p>
     </div>
   </section>
 
-<section class="py-16 md:py-24">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6">
+  <!-- Overview & Gallery -->
+  <section class="py-16 md:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="md:flex md:gap-12 md:items-center">
 
-    <div class="md:flex md:gap-12 md:items-center">
+        <!-- LEFT: CAROUSEL -->
+        <div class="md:w-3/5 mb-8 md:mb-0">
+          <div class="relative group">
 
-      <!-- LEFT: CAROUSEL -->
-      <div class="md:w-3/5 mb-8 md:mb-0">
-        <div class="relative">
+            <!-- VIEWPORT -->
+            <div class="overflow-hidden rounded-xl shadow-lg bg-black/5">
 
-          <!-- VIEWPORT -->
-          <div class="overflow-hidden rounded-xl shadow-lg bg-black/5">
+              <!-- TRACK -->
+              <div
+                id="gamma-track"
+                class="flex transition-transform duration-500 ease-out will-change-transform"
+              >
+                <div class="flex-[0_0_100%]">
+                  <img
+                    src="/images/pedals/PreQ-black-left-2.jpeg"
+                    alt="Gamma PreQ acoustic preamp pedal angled left view"
+                    loading="eager"
+                    class="w-full h-auto object-contain"
+                  />
+                </div>
 
-            <!-- TRACK -->
-            <div
-              id="gamma-track"
-              class="flex transition-transform duration-500 ease-out will-change-transform"
-            >
-              <div class="flex-[0_0_100%]">
-                <img src="/images/pedals/PreQ-black-left-2.jpeg" class="w-full h-auto object-contain" />
-              </div>
+                <div class="flex-[0_0_100%]">
+                  <img
+                    src="/images/pedals/PreQ-black-right-2.jpeg"
+                    alt="Gamma PreQ acoustic preamp pedal angled right view"
+                    loading="lazy"
+                    class="w-full h-auto object-contain"
+                  />
+                </div>
 
-              <div class="flex-[0_0_100%]">
-                <img src="/images/pedals/PreQ-black-right-2.jpeg" class="w-full h-auto object-contain" />
-              </div>
-
-              <div class="flex-[0_0_100%]">
-                <img src="/images/pedals/PreQ-black-center-2.jpeg" class="w-full h-auto object-contain" />
+                <div class="flex-[0_0_100%]">
+                  <img
+                    src="/images/pedals/PreQ-black-center-2.jpeg"
+                    alt="Gamma PreQ acoustic preamp pedal top view showing controls and footswitches"
+                    loading="lazy"
+                    class="w-full h-auto object-contain"
+                  />
+                </div>
               </div>
             </div>
+
+            <!-- PREV / NEXT CONTROLS -->
+            <button
+              id="gamma-prev"
+              type="button"
+              aria-label="Previous image"
+              class="absolute left-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/75 text-white w-9 h-9 rounded-full flex items-center justify-center transition-opacity opacity-80 hover:opacity-100"
+            >
+              &#8249;
+            </button>
+            <button
+              id="gamma-next"
+              type="button"
+              aria-label="Next image"
+              class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/75 text-white w-9 h-9 rounded-full flex items-center justify-center transition-opacity opacity-80 hover:opacity-100"
+            >
+              &#8250;
+            </button>
+
+            <!-- DOTS -->
+            <div id="gamma-dots" class="flex justify-center gap-2 mt-4"></div>
+
           </div>
+        </div>
 
-          <!-- DOTS (ONLY ONCE) -->
-          <div id="gamma-dots" class="flex justify-center gap-2 mt-4"></div>
+        <!-- RIGHT: TEXT -->
+        <div class="md:w-2/5">
+          <h2 class="font-heading font-bold text-2xl md:text-3xl mb-4">
+            Designed for Acoustic Guitar
+          </h2>
 
+          <p class="text-gray-600 text-lg mb-4 leading-relaxed">
+            The Gamma PreQ was designed specifically for acoustic guitar, and works equally well for any acoustic instrument (bass voicing option available). It pairs studio-grade clean gain with surgical EQ shaping and a dedicated footswitchable boost.
+          </p>
+
+          <p class="text-gray-600 mb-4 leading-relaxed">
+            <strong>30 V of internal headroom (&plusmn;15 VDC)</strong> and an ultra-low noise floor keep aggressive strumming and dynamic fingerstyle completely clean and natural.
+          </p>
+
+          <p class="text-gray-600 leading-relaxed">
+            Dial out stage rumble and feedback with the adjustable HPF/Notch and dual-range parametric mid control, then shape warmth and air with dedicated Low and High Shelf controls.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Features & Specs -->
+  <section class="py-16 md:py-24 bg-brand-warm">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <h2 class="font-heading font-bold text-3xl text-center mb-12">
+        Features &amp; Specifications
+      </h2>
+
+      <div class="bg-white rounded-xl shadow-lg p-8 md:p-10">
+        <ul class="space-y-3 text-gray-700 leading-relaxed">
+
+          <li>
+            <strong>Gain and Boost:</strong> +26 dB, +16 dB respectively (+42 dB combined)
+            <ul class="list-disc pl-6 mt-2 space-y-1 text-gray-600">
+              <li>-&infin; (full mute) at minimum Gain</li>
+            </ul>
+          </li>
+
+          <li>
+            <strong>HPF / Notch:</strong> 60–350 Hz
+            <ul class="list-disc pl-6 mt-2 space-y-1 text-gray-600">
+              <li>High Pass @ -12 dB/octave</li>
+            </ul>
+          </li>
+
+          <li><strong>Low Control:</strong> &plusmn;12 dB @ 120 Hz</li>
+
+          <li><strong>High Shelf:</strong> Starts at 1 kHz, &plusmn;10 dB @ 11 kHz</li>
+
+          <li>
+            <strong>Parametric Mid:</strong> &plusmn;9 dB
+            <ul class="list-disc pl-6 mt-2 space-y-1 text-gray-600">
+              <li>Low Range: 95 – 855 Hz, 0.5 &lt; Q &lt; 5</li>
+              <li>High Range: 435 – 3500 Hz, 2 &lt; Q &lt; 20</li>
+            </ul>
+          </li>
+
+          <li><strong>Frequency Response:</strong> 60 Hz – 20 kHz</li>
+
+          <li><strong>Input Power:</strong> &lt; 200 mA @ 9 VDC (standard center-negative)</li>
+
+          <li><strong>Internal Power:</strong> &plusmn;15 VDC — for 30 V peak-to-peak headroom</li>
+
+          <li><strong>Input Stage:</strong> Discrete JFET</li>
+
+          <li>
+            <strong>Impedance:</strong>
+            <ul class="list-disc pl-6 mt-2 space-y-1 text-gray-600">
+              <li>Input: 1 M&Omega; (for active pickups), 3.3 M&Omega; (default), &gt;5 M&Omega; (internal switch)</li>
+              <li>Output: 100 &Omega;</li>
+            </ul>
+          </li>
+
+          <li>
+            <strong>Bypass Type:</strong>
+            <ul class="list-disc pl-6 mt-2 space-y-1 text-gray-600">
+              <li>Buffered Bypass or Mute (internal switch)</li>
+            </ul>
+          </li>
+
+          <li>
+            <strong>THD+N:</strong> 1 kHz, 65 Hz – 20 kHz BW
+            <ul class="list-disc pl-6 mt-2 space-y-1 text-gray-600">
+              <li>0 dB Gain, +4.5 dBu out: &lt; 0.0070% (&lt; -83.1 dB)</li>
+              <li>0 dB Gain, +10.4 dBu out: 0.011% (-79.2 dB)</li>
+              <li>+6 dB Gain, +10.4 dBu out: 0.0060% (-84.4 dB)</li>
+              <li>+20 dB Gain, +10.4 dBu out: 0.0027% (-91.4 dB)</li>
+              <li>+6 dB Gain + Boost Max, +10.4 dBu out: 0.0042% (-87.5 dB)</li>
+              <li>Max Gain + Boost (+42 dB), +10.4 dBu out: 0.014% (-77.1 dB, noise-floor limited)</li>
+            </ul>
+          </li>
+
+        </ul>
+
+        <p class="mt-6 text-sm text-gray-500">
+          *Audio performance measured using MOTU M4 + REW.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing & Order -->
+  <section class="py-16 md:py-24">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+
+      <h2 class="font-heading font-bold text-3xl mb-8">Pricing</h2>
+
+      <div class="bg-white rounded-xl shadow-lg p-8 md:p-10 text-left">
+        <ul class="space-y-4 text-gray-700 leading-relaxed mb-8">
+
+          <li>
+            <strong>Limited Introductory Production Run:</strong>{' '}
+            <span class="text-brand-orange font-bold text-xl">$300</span>{' '}
+            <span class="text-gray-400 line-through text-sm ml-1">$350 regular</span>
+          </li>
+
+          <li>
+            <strong>Payment:</strong> Venmo or PayPal
+          </li>
+
+        </ul>
+
+        <div class="border-t border-gray-100 pt-6 text-center">
+          <p class="text-gray-600 mb-5">
+            Ready to reserve a pedal or have questions about the bass option or impedance setup?
+          </p>
+          <a
+            href="/pedals/gamma-preq/order"
+            class="inline-block bg-brand-orange text-white font-heading font-bold px-8 py-3 rounded-lg hover:bg-orange-600 transition-colors text-lg"
+          >
+            Order / Contact Us
+          </a>
         </div>
       </div>
 
-      <!-- RIGHT: TEXT -->
-      <div class="md:w-2/5">
-        <h2 class="font-heading font-bold text-2xl md:text-3xl mb-4">
-          Designed for Acoustic Guitar
-        </h2>
-
-        <p class="text-gray-600 text-lg mb-4 leading-relaxed">
-          The Gamma PreQ was designed specifically for acoustic guitar, although it will work for any acoustic instrument (bass option available). 
-It has plenty of clean gain as a preamp, a plethora of EQ options, and a dedicated boost.
-        </p>
-
-        <p class="text-gray-600 mb-4 leading-relaxed">
-         30V of headroom and ultra quiet.
-        </p>
-
-        <p class="text-gray-600 leading-relaxed">
-         Adjustable HPF, Notch, Sweepable Mid Control, High and Low EQ.
-        </p>
-      </div>
-
     </div>
-  </div>
-</section>
-
-<!-- Features -->
-<section class="py-16 md:py-24 bg-brand-warm">
-  <div class="max-w-4xl mx-auto px-4 sm:px-6">
-    <h2 class="font-heading font-bold text-3xl text-center mb-12">
-      Features
-    </h2>
-
-    <div class="bg-white rounded-xl shadow-lg p-8 md:p-10">
-      <ul class="space-y-3 text-gray-700 leading-relaxed">
-
-        <li>
-          <strong>Gain and Boost:</strong> +26 dB, +16 dB respectively
-        </li>
-
-        <li>
-          <strong>HPF / Notch:</strong> 60–350 Hz
-          <ul class="list-disc pl-6 mt-2 space-y-1 text-gray-600">
-            <li>High Pass @ -12 dB/octave</li>
-          </ul>
-        </li>
-
-        <li><strong>Low Control:</strong> &plusmn;12 dB @ 120 Hz</li>
-
-        <li><strong>High Shelf:</strong> Starts at 1 kHz, &plusmn;10 dB @ 11 kHz</li>
-
-        <li>
-          <strong>Parametric Mid:</strong> &plusmn;9 dB
-          <ul class="list-disc pl-6 mt-2 space-y-1 text-gray-600">
-            <li>Low Range: 95 – 855 Hz, 0.5 &lt; Q &lt; 5</li>
-            <li>High Range: 435 – 3500 Hz, 2 &lt; Q &lt; 20</li>
-          </ul>
-        </li>
-
-        <li><strong>Frequency Response:</strong> 60 Hz – 20 kHz</li>
-
-        <li><strong>Input Power:</strong> &lt; 200 mA @ 9 VDC</li>
-
-        <li><strong>Internal Power:</strong> &plusmn;15 VDC — for plenty of headroom</li>
-
-        <li><strong>Input:</strong> Discrete JFET</li>
-
-        <li>
-          <strong>Impedance:</strong>
-          <ul class="list-disc pl-6 mt-2 space-y-1 text-gray-600">
-            <li>Input: 1 M&Omega; (for active), 3.3 M&Omega; (default), &gt;5 M&Omega; (internal switch)</li>
-            <li>Output: 100 &Omega;</li>
-          </ul>
-        </li>
-
-        <li>
-          <strong>Bypass Type:</strong>
-          <ul class="list-disc pl-6 mt-2 space-y-1 text-gray-600">
-            <li>Buffered Bypass or Mute (internal switch)</li>
-          </ul>
-        </li>
-
-        <li>
-          <strong>THD+N:</strong> 1 kHz, 65 Hz – 20 kHz BW
-          <ul class="list-disc pl-6 mt-2 space-y-1 text-gray-600">
-            <li>0 dB Gain, +4.5 dBu out: &lt; 0.0070% (&lt; -83.1 dB)</li>
-            <li>0 dB Gain, +10.4 dBu out: 0.011% (-79.2 dB)</li>
-            <li>+6 dB Gain, +10.4 dBu out: 0.0060% (-84.4 dB)</li>
-            <li>+20 dB Gain, +10.4 dBu out: 0.0027% (-91.4 dB)</li>
-            <li>+6 dB Gain + Boost Max, +10.4 dBu out: 0.0042% (-87.5 dB)</li>
-            <li>Max Gain + Boost (+42 dB), +10.4 dBu out: 0.014% (-77.1 dB, noise-floor limited)</li>
-          </ul>
-        </li>
-
-      </ul>
-
-      <p class="mt-6 text-sm text-gray-500">
-        *Audio performance measured using MOTU M4 + REW.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- Pricing -->
-<section class="py-16 md:py-24">
-  <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-
-    <h2 class="font-heading font-bold text-3xl mb-8">Pricing</h2>
-
-    <div class="bg-white rounded-xl shadow-lg p-8 md:p-10 text-left">
-      <ul class="space-y-4 text-gray-700 leading-relaxed">
-
-        <li>
-          <strong>Price:</strong> $350
-        </li>
-
-        <li>
-          <strong>Limited introductory production run:</strong> $300
-        </li>
-
-        <li>
-          Payment via Venmo or PayPal
-        </li>
-
-      </ul>
-    </div>
-
-  </div>
-</section>
+  </section>
 
   <!-- Documentation
 
-<section class="py-16 md:py-24 bg-brand-warm">
-  <div class="max-w-4xl mx-auto px-4 sm:px-6">
+  <section class="py-16 md:py-24 bg-brand-warm">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
 
-    <h2 class="font-heading font-bold text-3xl mb-4 text-center">
-      Documentation
-    </h2>
+      <h2 class="font-heading font-bold text-3xl mb-4 text-center">
+        Documentation
+      </h2>
 
-    <p class="text-gray-600 text-lg text-center mb-10">
-      Reference documents for building and tuning the Gamma PreQ.
-    </p>
+      <p class="text-gray-600 text-lg text-center mb-10">
+        Reference documents for building and tuning the Gamma PreQ.
+      </p>
 
-    <div class="bg-white rounded-xl shadow-lg p-8 md:p-10">
-      <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 text-gray-700 leading-relaxed">
+      <div class="bg-white rounded-xl shadow-lg p-8 md:p-10">
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 text-gray-700 leading-relaxed">
 
-        <li>
-          <a href="https://docs.google.com/document/d/1R-mg8zKRY56wWLzh5J6pjcanr3mZywdFYPrlKu77uM4/edit?usp=sharing"
-            target="_blank" rel="noopener noreferrer" class="text-brand-orange font-heading font-bold hover:underline">
-            Schematics →
-          </a>
-        </li>
+          <li>
+            <a href="https://docs.google.com/document/d/1R-mg8zKRY56wWLzh5J6pjcanr3mZywdFYPrlKu77uM4/edit?usp=sharing"
+              target="_blank" rel="noopener noreferrer" class="text-brand-orange font-heading font-bold hover:underline">
+              Schematics →
+            </a>
+          </li>
 
-        <li>
-          <a href="https://www.taydaelectronics.com/savecartpro/index/savenewquote/qid/90254553172" 
-            target="_blank" rel="noopener noreferrer" class="text-brand-orange font-heading font-bold hover:underline">
-            Tayda Cart →
-          </a>
-        </li>
+          <li>
+            <a href="https://www.taydaelectronics.com/savecartpro/index/savenewquote/qid/90254553172" 
+              target="_blank" rel="noopener noreferrer" class="text-brand-orange font-heading font-bold hover:underline">
+              Tayda Cart →
+            </a>
+          </li>
 
-        <li>
-          <a href="https://docs.google.com/spreadsheets/d/10XZUnoFiJfJFFmuHVIBVKQknY2kPwP4MDt2C2y5dbGs/edit?usp=drivesdk"
-            target="_blank" rel="noopener noreferrer" class="text-brand-orange font-heading font-bold hover:underline">
-            BOM & Cost Estimate →
-          </a>
-        </li>
+          <li>
+            <a href="https://docs.google.com/spreadsheets/d/10XZUnoFiJfJFFmuHVIBVKQknY2kPwP4MDt2C2y5dbGs/edit?usp=drivesdk"
+              target="_blank" rel="noopener noreferrer" class="text-brand-orange font-heading font-bold hover:underline">
+              BOM & Cost Estimate →
+            </a>
+          </li>
 
-        <li>
-          <a href="https://drill.taydakits.com/box-designs/new?public_key=a2M0amFFNkFqWEhDTTY2elQ0RmE5UT09Cg=="
-            target="_blank" rel="noopener noreferrer" class="text-brand-orange font-heading font-bold hover:underline">
-            Tayda Drill Template →
-          </a>
-        </li>
+          <li>
+            <a href="https://drill.taydakits.com/box-designs/new?public_key=a2M0amFFNkFqWEhDTTY2elQ0RmE5UT09Cg=="
+              target="_blank" rel="noopener noreferrer" class="text-brand-orange font-heading font-bold hover:underline">
+              Tayda Drill Template →
+            </a>
+          </li>
 
-        <li>
-          <a href="https://docs.google.com/document/d/1bflPHyCgo-yc2phnAm6ZhRAkko28YN4nTb_pg0rxkQM/edit?usp=sharing"
-            target="_blank" rel="noopener noreferrer" class="text-brand-orange font-heading font-bold hover:underline">
-            Build Notes & Assembly Steps →
-          </a>
-        </li>
+          <li>
+            <a href="https://docs.google.com/document/d/1bflPHyCgo-yc2phnAm6ZhRAkko28YN4nTb_pg0rxkQM/edit?usp=sharing"
+              target="_blank" rel="noopener noreferrer" class="text-brand-orange font-heading font-bold hover:underline">
+              Build Notes & Assembly Steps →
+            </a>
+          </li>
 
-        <li>
-          <a href="/gamma-downloads/GammaPreamp-Apr2026.pdf" 
-            download="GammaPreamp-Apr2026.pdf" 
-            class="text-brand-orange font-heading font-bold hover:underline">
-            Tayda UV Template →
-          </a>
-        </li>
+          <li>
+            <a href="/gamma-downloads/GammaPreamp-Apr2026.pdf" 
+              download="GammaPreamp-Apr2026.pdf" 
+              class="text-brand-orange font-heading font-bold hover:underline">
+              Tayda UV Template →
+            </a>
+          </li>
 
-        <li>
-          <a href="https://docs.google.com/document/d/120yCgvy48Y_ZRaOrTaf3OyHzmIOkdRPylhfyLCV6xtw/edit?tab=t.0"
-            target="_blank" rel="noopener noreferrer" class="text-brand-orange font-heading font-bold hover:underline">
-            Circuit Notes & Performance Plots →
-          </a>
-        </li>
+          <li>
+            <a href="https://docs.google.com/document/d/120yCgvy48Y_ZRaOrTaf3OyHzmIOkdRPylhfyLCV6xtw/edit?tab=t.0"
+              target="_blank" rel="noopener noreferrer" class="text-brand-orange font-heading font-bold hover:underline">
+              Circuit Notes & Performance Plots →
+            </a>
+          </li>
 
-        <li>
-          <a href="https://stompboxparts.com/knobs/solid-aluminum-skinny-knob/" 
-            target="_blank" rel="noopener noreferrer" class="text-brand-orange font-heading font-bold hover:underline">
-            StompBoxParts Knobs →
-          </a>
-        </li>
+          <li>
+            <a href="https://stompboxparts.com/knobs/solid-aluminum-skinny-knob/" 
+              target="_blank" rel="noopener noreferrer" class="text-brand-orange font-heading font-bold hover:underline">
+              StompBoxParts Knobs →
+            </a>
+          </li>
 
-      </ul>
+        </ul>
+      </div>
     </div>
-  </div>
-</section>
--->
-
-<!-- CTA -->
-<section class="py-16 md:py-24">
-  <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-
-    <h2 class="font-heading font-bold text-3xl mb-4">
-      Interested?
-    </h2>
-
-    <p class="text-gray-600 text-lg mb-8 leading-relaxed">
-      If you have any questions:<br>
-    <!--  
-      <span class="text-sm leading-snug">
-        - Specify what you want<br>
-        - Paypal/Venmo address to invoice<br>
-      </span>  
-    -->
-    </p>
-
-    <a
-      href="/pedals/gamma-preq/order"
-      class="inline-block bg-brand-orange text-white font-heading font-bold px-8 py-3 rounded-lg hover:bg-orange-600 transition-colors text-lg"
-    >
-      Contact Us
-    </a>
-
-  </div>
-</section>
+  </section>
+  -->
 
 </BaseLayout>
 
@@ -302,6 +315,8 @@ It has plenty of clean gain as a preamp, a plethora of EQ options, and a dedicat
 (() => {
   const track = document.getElementById('gamma-track');
   const dotsContainer = document.getElementById('gamma-dots');
+  const prevBtn = document.getElementById('gamma-prev');
+  const nextBtn = document.getElementById('gamma-next');
 
   if (!track || !dotsContainer) return;
 
@@ -316,7 +331,9 @@ It has plenty of clean gain as a preamp, a plethora of EQ options, and a dedicat
   // =========================
   const dots = slides.map((_, i) => {
     const d = document.createElement('button');
-    d.className = 'w-2.5 h-2.5 rounded-full bg-gray-300';
+    d.type = 'button';
+    d.setAttribute('aria-label', `View photo ${i + 1}`);
+    d.className = 'w-2.5 h-2.5 rounded-full bg-gray-300 transition-colors';
     d.onclick = () => goTo(i);
     dotsContainer.appendChild(d);
     return d;
@@ -329,8 +346,9 @@ It has plenty of clean gain as a preamp, a plethora of EQ options, and a dedicat
     track.style.transform = `translateX(-${index * 100}%)`;
 
     dots.forEach((d, i) => {
-      d.classList.toggle('bg-orange-500', i === index);
+      d.classList.toggle('bg-brand-orange', i === index);
       d.classList.toggle('bg-gray-300', i !== index);
+      d.setAttribute('aria-current', i === index ? 'true' : 'false');
     });
   }
 
@@ -344,6 +362,21 @@ It has plenty of clean gain as a preamp, a plethora of EQ options, and a dedicat
     index = (index + 1) % total;
     render();
   }
+
+  function prev() {
+    index = (index - 1 + total) % total;
+    render();
+  }
+
+  prevBtn?.addEventListener('click', () => {
+    prev();
+    restart();
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    next();
+    restart();
+  });
 
   // =========================
   // AUTOPLAY (4s)
@@ -378,7 +411,7 @@ It has plenty of clean gain as a preamp, a plethora of EQ options, and a dedicat
   track.addEventListener('touchstart', (e) => {
     startX = e.touches[0].clientX;
     isSwiping = true;
-  });
+  }, { passive: true });
 
   track.addEventListener('touchend', (e) => {
     if (!isSwiping) return;
@@ -390,12 +423,11 @@ It has plenty of clean gain as a preamp, a plethora of EQ options, and a dedicat
       if (diff > 0) {
         next();
       } else {
-        index = (index - 1 + total) % total;
-        render();
-        restart();
+        prev();
       }
+      restart();
     }
-  });
+  }, { passive: true });
 
   // =========================
   // INIT
