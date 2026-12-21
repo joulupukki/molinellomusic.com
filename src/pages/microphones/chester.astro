@@ -35,7 +35,14 @@ const productSchema = {
       returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
       merchantReturnDays: 30,
       returnMethod: 'https://schema.org/ReturnByMail',
-      returnFees: 'https://schema.org/ReturnShippingFees',
+      // Buyer pays their own return shipping; the original outbound shipping
+      // (typically $15–20, so the upper bound here) is deducted from the refund.
+      returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+      restockingFee: {
+        '@type': 'MonetaryAmount',
+        value: '20.00',
+        currency: 'USD',
+      },
     },
     shippingDetails: {
       '@type': 'OfferShippingDetails',
