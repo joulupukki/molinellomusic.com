@@ -216,6 +216,12 @@
         ["Hardware", "Gold engraved 4-on-a-plate tuners, engraved gold tailpiece"],
         ["Pickup", "K&K Mandolin Twin transducer (passive), standard 1/4\" endpin jack"],
         ["Case", "Original black hard-shell case"]
+      ],
+      "videos": [
+        {
+          "url": "https://youtu.be/T8ScmQrIjK8",
+          "title": "Demo of this mandolin"
+        }
       ]
     },
     {
